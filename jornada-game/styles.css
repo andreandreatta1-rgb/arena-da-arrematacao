@@ -633,17 +633,17 @@ button:disabled {
   gap: 0;
 }
 
-.dashboard.board-home > :not(.board-card) {
+.dashboard.board-home > :not(.board-card):not(.support-grid) {
   display: none !important;
 }
 
-.dashboard.board-home > .support-grid.feedback-only-visible {
+.dashboard.board-home > .support-grid {
   display: grid !important;
   grid-template-columns: 1fr;
   margin-top: 12px;
 }
 
-.dashboard.board-home > .support-grid.feedback-only-visible > :not(#mentorFeedbackCard) {
+.dashboard.board-home > .support-grid > :not(#mentorFeedbackCard):not(#journeyRoadmapCard) {
   display: none !important;
 }
 
@@ -1445,6 +1445,156 @@ button:disabled {
   background: var(--participant-bg);
   color: var(--participant-text);
   font-size: 0.78rem;
+}
+
+.journey-roadmap-card {
+  display: grid;
+  gap: 14px;
+}
+
+.journey-roadmap-head,
+.mentor-plan-block .section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.journey-roadmap-head h3,
+.mentor-plan-block h3 {
+  margin: 0;
+}
+
+.roadmap-current {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: var(--border-emphasis);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, var(--participant-bg), rgba(255, 255, 255, 0.9));
+}
+
+.roadmap-current strong,
+.roadmap-meta-grid strong,
+.mentor-plan-current strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.roadmap-current p {
+  margin: 3px 0 0;
+  color: var(--color-muted);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.roadmap-week-badge {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--color-primary-bg);
+  border: var(--border-emphasis);
+  color: var(--color-primary);
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+}
+
+.journey-week-rail,
+.mentor-plan-rail {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(92px, 1fr));
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.journey-week-chip,
+.mentor-plan-chip {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  min-height: 86px;
+  padding: 10px;
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--color-ink);
+  text-align: left;
+}
+
+button.journey-week-chip {
+  cursor: pointer;
+}
+
+.journey-week-chip span,
+.mentor-plan-chip span {
+  width: max-content;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--color-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+}
+
+.journey-week-chip strong,
+.mentor-plan-chip strong {
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.journey-week-chip small,
+.mentor-plan-chip small {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+}
+
+.journey-week-chip.done,
+.mentor-plan-chip.done {
+  border-color: rgba(239, 159, 39, 0.38);
+}
+
+.journey-week-chip.active,
+.journey-week-chip.selected,
+.mentor-plan-chip.active {
+  border-color: var(--color-primary-border);
+  background: linear-gradient(180deg, var(--participant-bg), rgba(255, 255, 255, 0.92));
+}
+
+.journey-week-chip.locked,
+.journey-week-chip.preview,
+.mentor-plan-chip.locked,
+.mentor-plan-chip.preview {
+  opacity: 0.7;
+}
+
+.roadmap-meta-grid,
+.mentor-plan-current {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.roadmap-meta-grid article,
+.mentor-plan-current article {
+  min-width: 0;
+  padding: 12px;
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.mentor-plan-block {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
 }
 
 .mentor-panel {
@@ -4912,5 +5062,28 @@ legend {
     flex: 0 0 160px;
     flex-shrink: 0;
     scroll-snap-align: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .roadmap-meta-grid,
+  .mentor-plan-current {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-roadmap-head,
+  .mentor-plan-block .section-head {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 640px) {
+  .journey-week-rail,
+  .mentor-plan-rail {
+    grid-template-columns: repeat(8, 112px);
+  }
+
+  .roadmap-current {
+    align-items: flex-start;
   }
 }

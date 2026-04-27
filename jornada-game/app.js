@@ -15,6 +15,7 @@ import {
   SEEDED_PARTICIPANTS,
   XP_TITLES,
 } from "./seeds.js?v=20260427-03";
+import { PLANO_JORNADA } from "./data/planoJornada.js?v=20260427-04";
 
 const LS_USERS = "arena_users_v1";
 const LS_SESSION = "arena_session_v1";
@@ -236,6 +237,7 @@ const els = {
   journeyMap: document.getElementById("journeyMap"),
   weekDetailCard: document.getElementById("weekDetailCard"),
   mentorFeedbackCard: document.getElementById("mentorFeedbackCard"),
+  journeyRoadmapCard: document.getElementById("journeyRoadmapCard"),
   leaderboardList: document.getElementById("leaderboardList"),
   refreshLeaderboardBtn: document.getElementById("refreshLeaderboardBtn"),
   badgeList: document.getElementById("badgeList"),
@@ -2026,6 +2028,94 @@ function renderMissionCard() {
   `;
 }
 
+function getPlanWeek(week) {
+  return PLANO_JORNADA.find((item) => item.semana === Number(week)) || PLANO_JORNADA[0];
+}
+
+function getPlanStatus(row, week) {
+  if (!row) return "locked";
+  return getViewerWeekStatus(row, week);
+}
+
+function buildPlanWeekChip(item, row, options = {}) {
+  const status = getPlanStatus(row, item.semana);
+  const selected = Number(state.selectedWeek) === item.semana;
+  const canSelect = !row?.isMentor && (status === "done" || status === "active");
+  const tag = canSelect ? "button" : "article";
+  const attrs = canSelect
+    ? `type="button" data-select-week="${item.semana}"`
+    : `aria-disabled="${status === "done" || status === "active" ? "false" : "true"}"`;
+  const compact = options.compact ? " compact" : "";
+
+  return `
+    <${tag} class="journey-week-chip ${status} ${selected ? "selected" : ""}${compact}" ${attrs}>
+      <span>S${item.semana}</span>
+      <strong>${escapeHtml(item.titulo)}</strong>
+      <small>${escapeHtml(item.periodo)}</small>
+    </${tag}>
+  `;
+}
+
+function renderJourneyRoadmapCard() {
+  const row = state.currentRow;
+  if (!els.journeyRoadmapCard) return;
+
+  if (!row || row.isMentor) {
+    els.journeyRoadmapCard.classList.add("hidden");
+    return;
+  }
+
+  const week = state.selectedWeek || getViewerActiveWeek(row);
+  const plan = getPlanWeek(week);
+  const status = getPlanStatus(row, plan.semana);
+  const statusLabel =
+    status === "done"
+      ? "Concluida"
+      : status === "active"
+        ? "Em jogo"
+        : status === "preview"
+          ? "Preview"
+          : "Bloqueada";
+
+  els.journeyRoadmapCard.classList.remove("hidden");
+  els.journeyRoadmapCard.innerHTML = `
+    <div class="journey-roadmap-head">
+      <div>
+        <p class="eyebrow">Mapa da Jornada</p>
+        <h3>Plano macro da temporada</h3>
+      </div>
+      <span class="status-chip">S${plan.semana}/8 ${statusLabel}</span>
+    </div>
+
+    <article class="roadmap-current">
+      <span class="roadmap-week-badge">S${plan.semana}</span>
+      <div>
+        <strong>${escapeHtml(plan.titulo)}</strong>
+        <p>${escapeHtml(plan.tema)}</p>
+      </div>
+    </article>
+
+    <div class="journey-week-rail">
+      ${PLANO_JORNADA.map((item) => buildPlanWeekChip(item, row, { compact: true })).join("")}
+    </div>
+
+    <div class="roadmap-meta-grid">
+      <article>
+        <p class="eyebrow">Objetivo</p>
+        <strong>${escapeHtml(plan.objetivo)}</strong>
+      </article>
+      <article>
+        <p class="eyebrow">Entrega da semana</p>
+        <strong>${escapeHtml(plan.entrega)}</strong>
+      </article>
+      <article>
+        <p class="eyebrow">Absorcao esperada</p>
+        <strong>${escapeHtml(plan.criterio_absorcao)}</strong>
+      </article>
+    </div>
+  `;
+}
+
 function renderJourneyMap() {
   const row = state.currentRow;
   if (!row) return;
@@ -3613,6 +3703,51 @@ function buildMentorMobileCard(item) {
   `;
 }
 
+function buildMentorPlanBlock() {
+  const currentPlan = getPlanWeek(state.classWeek);
+
+  return `
+    <section class="mentor-block mentor-plan-block">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Mapa da Jornada</p>
+          <h3>Semana ${currentPlan.semana} - ${escapeHtml(currentPlan.titulo)}</h3>
+        </div>
+        <span class="status-chip">${escapeHtml(currentPlan.periodo)}</span>
+      </div>
+
+      <div class="mentor-plan-current">
+        <article>
+          <p class="eyebrow">Objetivo da turma</p>
+          <strong>${escapeHtml(currentPlan.objetivo)}</strong>
+        </article>
+        <article>
+          <p class="eyebrow">Entrega esperada</p>
+          <strong>${escapeHtml(currentPlan.entrega)}</strong>
+        </article>
+        <article>
+          <p class="eyebrow">Foco do Mentor</p>
+          <strong>${escapeHtml(currentPlan.foco_mentor)}</strong>
+        </article>
+      </div>
+
+      <div class="mentor-plan-rail" aria-label="Plano macro de 8 semanas">
+        ${PLANO_JORNADA.map((item) => {
+          const status =
+            item.semana < state.classWeek ? "done" : item.semana === state.classWeek ? "active" : item.semana >= 5 ? "preview" : "locked";
+          return `
+            <article class="mentor-plan-chip ${status}">
+              <span>S${item.semana}</span>
+              <strong>${escapeHtml(item.titulo)}</strong>
+              <small>${escapeHtml(item.periodo)}</small>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    </section>
+  `;
+}
+
 function renderMentorPanel() {
   const row = state.currentRow;
   if (!row?.isMentor) {
@@ -3634,6 +3769,7 @@ function renderMentorPanel() {
 
   els.mentorPanel.innerHTML = `
     ${buildMentorSilenceBanner(players)}
+    ${buildMentorPlanBlock()}
 
     <section class="mentor-block mentor-metrics-block">
       <div class="mentor-summary" id="mentorSummary">
@@ -3748,6 +3884,7 @@ function render() {
   renderJourneyMap();
   renderWeekDetail();
   renderMentorFeedbackCard();
+  renderJourneyRoadmapCard();
   renderLeaderboard();
   renderBadges();
   renderMentorPanel();
