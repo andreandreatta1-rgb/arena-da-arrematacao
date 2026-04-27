@@ -4,6 +4,11 @@ Este documento organiza a temporada piloto da Arena da Arrematacao em 8 semanas.
 
 Ele serve para alinhar o Mentor, os participantes e o desenvolvimento da app. A regra de produto continua a mesma: o tabuleiro e o palco principal; este plano apenas mostra o caminho maior da temporada.
 
+Cada semana roda com duas trilhas em paralelo:
+
+- Trilha Leilao: foco em edital, modalidade, risco juridico, pagamento, posse e operacao de arrematacao.
+- Trilha House Flipping: foco em compra, reforma, margem, prazo, venda e repeticao do metodo.
+
 ## Ritmo semanal
 
 - Segunda: abrir objetivo da semana e casas 01-04.
@@ -17,6 +22,10 @@ Ele serve para alinhar o Mentor, os participantes e o desenvolvimento da app. A 
 Tema: Fundamentos e modalidades.
 
 Objetivo: separar leilao judicial, extrajudicial, venda direta e house flipping como modelos diferentes de decisao.
+
+Trilha Leilao: modalidades, edital, forma de pagamento, ocupacao e caminho ate a posse.
+
+Trilha House Flipping: modelo de negocio, compra com margem, reforma enxuta e saida planejada.
 
 Atividades:
 
@@ -35,6 +44,10 @@ Tema: Leitura sem erro.
 
 Objetivo: ler regras de participacao com calma e conectar valor de compra com liquidez do bairro.
 
+Trilha Leilao: leilao judicial, CPC, preco vil, prazos, impedimentos e cumprimento das condicoes.
+
+Trilha House Flipping: pesquisa de mercado local, comparaveis, liquidez e publico comprador.
+
 Atividades:
 
 - Ler um edital judicial completo.
@@ -51,6 +64,10 @@ Criterio de absorcao: dizer se uma oportunidade merece seguir sem depender da em
 Tema: Risco sob controle.
 
 Objetivo: transformar ocupacao, debitos, banco, prazo e desconto em uma matriz objetiva de risco.
+
+Trilha Leilao: leilao extrajudicial, Lei 9.514, consolidacao, primeiro e segundo leilao.
+
+Trilha House Flipping: aquisicao com desconto, margem de entrada e tese de compra.
 
 Atividades:
 
@@ -69,6 +86,10 @@ Tema: Semana da diligencia.
 
 Objetivo: criar o habito de investigar antes de calcular lucro.
 
+Trilha Leilao: matricula, onus, debitos, posse, passivos e leitura documental.
+
+Trilha House Flipping: orcamento de obra, escopo minimo, contingencia e itens que valorizam.
+
 Atividades:
 
 - Treinar leitura de matricula ou documento equivalente.
@@ -85,6 +106,10 @@ Criterio de absorcao: apontar o que ainda falta saber antes de fazer proposta ou
 Tema: Caixa blindado.
 
 Objetivo: transformar oportunidade em conta completa com teto, reserva, prazo e margem.
+
+Trilha Leilao: viabilidade financeira, custos, impostos, desocupacao, ITBI, registro e teto de lance.
+
+Trilha House Flipping: caixa, obra, prazo de venda, custo de capital e margem minima.
 
 Atividades:
 
@@ -103,6 +128,10 @@ Tema: Execucao sem panic buy.
 
 Objetivo: ensaiar decisao sob pressao sem abandonar processo.
 
+Trilha Leilao: execucao de leilao, lance maximo, disputa, emocional e pos-lance imediato.
+
+Trilha House Flipping: marketing e venda, narrativa do ativo, fotos, canais e ajuste de preco.
+
 Atividades:
 
 - Simular uma disputa com teto de lance definido.
@@ -120,6 +149,10 @@ Tema: Posse com metodo.
 
 Objetivo: entender que fechamento, posse, registro, negociacao e saida fazem parte da mesma operacao.
 
+Trilha Leilao: pos-arrematacao, carta, registro, posse, ocupacao e negociacao.
+
+Trilha House Flipping: negociacao, propostas, fechamento, objecoes e protecao de margem.
+
 Atividades:
 
 - Montar checklist de pos-arrematacao.
@@ -136,6 +169,10 @@ Criterio de absorcao: explicar como posse, prazo e negociacao mudam o lucro fina
 Tema: Fechamento da temporada.
 
 Objetivo: defender uma compra ou descarte com tese completa e reutilizavel.
+
+Trilha Leilao: projeto final de arrematacao com edital, risco, conta, plano de posse e decisao.
+
+Trilha House Flipping: escala e repeticao com funil, criterios, playbook e proxima rodada.
 
 Atividades:
 
