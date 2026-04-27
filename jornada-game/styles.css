@@ -1491,6 +1491,38 @@ button:disabled {
   line-height: 1.45;
 }
 
+.roadmap-track-grid,
+.mentor-plan-track-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.roadmap-track-card {
+  min-width: 0;
+  padding: 12px;
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.roadmap-track-card.leilao {
+  border-color: rgba(239, 159, 39, 0.42);
+  background: linear-gradient(180deg, rgba(250, 238, 218, 0.76), rgba(255, 255, 255, 0.84));
+}
+
+.roadmap-track-card.house-flipping {
+  border-color: rgba(15, 159, 155, 0.24);
+  background: linear-gradient(180deg, rgba(223, 247, 243, 0.72), rgba(255, 255, 255, 0.84));
+}
+
+.roadmap-track-card strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.38;
+}
+
 .roadmap-week-badge {
   width: 42px;
   height: 42px;
@@ -3628,7 +3660,19 @@ legend {
 .board-surface-top {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
   gap: 8px;
+}
+
+.board-state-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.board-surface-top .board-context-track-tabs {
+  width: min(320px, 100%);
 }
 
 .board-state-pill {
@@ -5067,7 +5111,9 @@ legend {
 
 @media (max-width: 900px) {
   .roadmap-meta-grid,
-  .mentor-plan-current {
+  .mentor-plan-current,
+  .roadmap-track-grid,
+  .mentor-plan-track-grid {
     grid-template-columns: 1fr;
   }
 

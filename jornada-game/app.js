@@ -2095,6 +2095,17 @@ function renderJourneyRoadmapCard() {
       </div>
     </article>
 
+    <div class="roadmap-track-grid" aria-label="Trilhas paralelas da semana">
+      <article class="roadmap-track-card leilao">
+        <p class="eyebrow">Trilha Leilão</p>
+        <strong>${escapeHtml(plan.trilha_leilao)}</strong>
+      </article>
+      <article class="roadmap-track-card house-flipping">
+        <p class="eyebrow">Trilha House Flipping</p>
+        <strong>${escapeHtml(plan.trilha_house_flipping)}</strong>
+      </article>
+    </div>
+
     <div class="journey-week-rail">
       ${PLANO_JORNADA.map((item) => buildPlanWeekChip(item, row, { compact: true })).join("")}
     </div>
@@ -3431,10 +3442,16 @@ function renderWeekDetail() {
         <section class="board-stage">
           <div class="board-surface">
             <div class="board-surface-top">
-              <span class="board-state-pill done">feita</span>
-              <span class="board-state-pill active">ativa</span>
-              <span class="board-state-pill next">proxima</span>
-              <span class="board-state-pill locked">bloqueada</span>
+              <div class="board-state-pills" aria-label="Legenda das casas">
+                <span class="board-state-pill done">feita</span>
+                <span class="board-state-pill active">ativa</span>
+                <span class="board-state-pill next">proxima</span>
+                <span class="board-state-pill locked">bloqueada</span>
+              </div>
+
+              <div class="track-tabs board-context-track-tabs" aria-label="Escolha a trilha da semana">
+                ${buildBoardTabs(row, week)}
+              </div>
             </div>
 
             <div class="board-grid">
@@ -3464,8 +3481,8 @@ function renderWeekDetail() {
               panelOpen
                 ? `Painel aberto na casa ${String(
                     boardSteps.find((step) => step.id === state.selectedBoardStep)?.number || nextStep.number,
-                  ).padStart(2, "0")}. O tabuleiro continua fixo.`
-                : `Clique numa casa para abrir objetivo, video, PDF ou quiz na lateral sem sair do jogo.`
+                  ).padStart(2, "0")}. O tabuleiro continua fixo na trilha ${TRACKS[track].title}.`
+                : `Escolha Leilão ou House Flipping e clique numa casa para abrir objetivo, video, PDF ou quiz na lateral.`
             }
           </div>
 
@@ -3728,6 +3745,17 @@ function buildMentorPlanBlock() {
         <article>
           <p class="eyebrow">Foco do Mentor</p>
           <strong>${escapeHtml(currentPlan.foco_mentor)}</strong>
+        </article>
+      </div>
+
+      <div class="mentor-plan-track-grid" aria-label="Trilhas paralelas da semana">
+        <article class="roadmap-track-card leilao">
+          <p class="eyebrow">Trilha Leilão</p>
+          <strong>${escapeHtml(currentPlan.trilha_leilao)}</strong>
+        </article>
+        <article class="roadmap-track-card house-flipping">
+          <p class="eyebrow">Trilha House Flipping</p>
+          <strong>${escapeHtml(currentPlan.trilha_house_flipping)}</strong>
         </article>
       </div>
 
