@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Arena da Arrematacao">
+  <rect width="512" height="512" rx="112" fill="#1a1208"/>
+  <circle cx="256" cy="256" r="180" fill="#24170b" stroke="#BA7517" stroke-width="10"/>
+  <path d="M134 320c58-82 186-82 244 0" fill="none" stroke="#EF9F27" stroke-width="20" stroke-linecap="round"/>
+  <path d="M134 192c58 82 186 82 244 0" fill="none" stroke="#FAC775" stroke-width="20" stroke-linecap="round" opacity=".78"/>
+  <circle cx="142" cy="256" r="20" fill="#FAEEDA"/>
+  <circle cx="370" cy="256" r="20" fill="#FAEEDA"/>
+  <rect x="164" y="184" width="184" height="144" rx="34" fill="#FAEEDA" stroke="#FAC775" stroke-width="8"/>
+  <text x="256" y="286" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="96" font-weight="700" fill="#BA7517">AA</text>
+</svg>

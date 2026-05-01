@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arena da Arrematacao</title>
+    <meta name="theme-color" content="#1a1208" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Arena" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Syne:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAEEDA'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='monospace' font-size='22' font-weight='700' fill='%23BA7517'%3EAA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css?v=20260430-01" />
+  </head>
+  <body class="auth-screen">
+    <div class="bg-shape bg-shape-a"></div>
+    <div class="bg-shape bg-shape-b"></div>
+
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">AA</div>
+          <div>
+            <p class="eyebrow" id="topbarWeekSubtitle">Jornada piloto de 8 semanas</p>
+            <h1>Arena da Arrematacao</h1>
+          </div>
+        </div>
+
+        <div class="topbar-auth" id="topbarAuth">
+          <span class="mode-chip" id="modeChip">Modo: carregando</span>
+        </div>
+
+        <div class="topbar-user hidden" id="topbarUser">
+          <div class="user-chip">
+            <img id="topbarAvatar" alt="Avatar do participante" />
+            <div>
+              <strong id="topbarName">Participante</strong>
+              <p id="topbarSubtitle">Visitante da Arena</p>
+            </div>
+          </div>
+
+          <div class="topbar-metrics">
+            <div class="metric-pill">
+              <span>XP</span>
+              <strong id="topbarXp">0</strong>
+            </div>
+            <div class="metric-pill streak-pill" id="topbarStreak">Streak 0</div>
+            <button type="button" class="ghost-btn" id="logoutBtn">Sair</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="auth-panel" id="authView">
+        <div class="auth-copy">
+          <p class="eyebrow" id="authEyebrow">Onboarding da turma</p>
+          <h2 id="authHeading">Entre com seu participante e acompanhe a jornada completa.</h2>
+          <p id="authDescription">
+            O design, as regras de XP e as identidades seguem o `DESIGN_SPEC.md`.
+            Cada perfil entra com cor, poder, fraqueza e ritmo proprio.
+          </p>
+
+          <div class="roster-grid" id="pilotRoster"></div>
+          <button type="button" class="arena-enter-action hidden" id="enterArenaBtn" data-enter-arena="true">
+            Entrar na Arena
+          </button>
+          <p class="feedback auth-status" id="authFeedback"></p>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <h3 id="authTitle">Entrar</h3>
+          <label>
+            Nome
+            <input id="nameInput" type="text" placeholder="Seu nome" />
+          </label>
+          <label>
+            E-mail
+            <input id="emailInput" type="email" required placeholder="voce@email.com" />
+          </label>
+          <label>
+            Senha
+            <input id="passwordInput" type="password" required placeholder="Minimo 6 caracteres" />
+          </label>
+          <button type="submit" id="authSubmitBtn">Entrar</button>
+          <button type="button" class="ghost-btn" id="switchAuthBtn">
+            Nao tem conta? Criar agora
+          </button>
+        </form>
+      </section>
+
+      <main class="dashboard hidden" id="appView">
+        <section class="card board-card" id="weekDetailCard"></section>
+
+        <section class="focus-grid">
+          <article class="card focus-card" id="personaCard"></article>
+        </section>
+
+        <section class="card season-card">
+          <div class="section-head season-head">
+            <div>
+              <p class="eyebrow">Temporada</p>
+              <h3>Escolha a semana em jogo</h3>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><i class="legend-dot done"></i> Concluida</span>
+              <span class="legend-item"><i class="legend-dot active"></i> Em jogo</span>
+              <span class="legend-item"><i class="legend-dot locked"></i> Bloqueada</span>
+              <span class="legend-item"><i class="legend-dot preview"></i> Preview</span>
+            </div>
+          </div>
+          <div id="journeyMap" class="season-strip"></div>
+        </section>
+
+        <section class="support-grid">
+          <article class="card sidekick-card" id="missionCard"></article>
+          <article class="card feedback-card hidden" id="mentorFeedbackCard"></article>
+          <article class="card secondary-card journey-roadmap-card hidden" id="journeyRoadmapCard"></article>
+
+          <article class="card secondary-card leaderboard-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Leaderboard</p>
+                <h3>Ranking da turma</h3>
+              </div>
+              <button type="button" class="ghost-btn small" id="refreshLeaderboardBtn">
+                Atualizar
+              </button>
+            </div>
+            <ol id="leaderboardList" class="leaderboard-list"></ol>
+          </article>
+
+          <article class="card secondary-card badge-card">
+            <p class="eyebrow">Conquistas</p>
+            <h3>Badges e proximos marcos</h3>
+            <ul id="badgeList" class="badge-list"></ul>
+          </article>
+        </section>
+
+        <section class="card mentor-panel hidden" id="mentorPanel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">MentorPanel</p>
+              <h3>Acompanhamento da turma</h3>
+            </div>
+          </div>
+          <div id="mentorSummary" class="mentor-summary"></div>
+          <div class="mentor-table-wrap">
+            <table id="mentorTable" class="mentor-table"></table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <button type="button" class="pwa-install-btn hidden" id="pwaInstallBtn">Instalar app</button>
+
+    <dialog id="quizModal" class="quiz-modal">
+      <form method="dialog" class="quiz-shell" id="quizForm">
+        <header class="quiz-header">
+          <h3 id="quizTitle">Teste da semana</h3>
+          <button type="button" class="ghost-btn small" id="closeQuizBtn">Fechar</button>
+        </header>
+        <div id="quizQuestions" class="quiz-questions"></div>
+        <footer class="quiz-footer">
+          <button type="submit">Enviar teste</button>
+          <p id="quizFeedback" class="feedback"></p>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="resourceModal" class="resource-modal">
+      <div class="resource-shell">
+        <header class="quiz-header">
+          <div>
+            <p class="eyebrow">Recurso da jornada</p>
+            <h3 id="resourceTitle">Material</h3>
+          </div>
+          <button type="button" class="ghost-btn small" id="closeResourceBtn">Fechar</button>
+        </header>
+
+        <div id="resourceBody" class="resource-modal-body"></div>
+
+        <footer class="quiz-footer resource-footer">
+          <p id="resourceMeta" class="feedback"></p>
+          <a id="resourceOriginLink" class="ghost-btn small hidden" target="_blank" rel="noreferrer">
+            Abrir original
+          </a>
+        </footer>
+      </div>
+    </dialog>
+
+    <script type="module" src="./app.js?v=20260428-05"></script>
+    <script src="./pwa.js?v=20260430-01" defer></script>
+  </body>
+</html>
